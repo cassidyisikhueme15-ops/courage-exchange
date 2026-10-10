@@ -1,0 +1,48 @@
+# Courage Exchange deployment blueprint.
+# This version retains SQLite and requires a paid Render web service for the persistent disk.
+services:
+  - type: web
+    name: courage-exchange
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: courage-exchange-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 20.20.2
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_FILE
+        value: /var/data/courage-exchange.db
+      - key: APP_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: OWNER_ADMIN_EMAIL
+        sync: false
+      - key: OWNER_ADMIN_PASSWORD
+        sync: false
+      - key: OWNER_ADMIN_PHONE
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 465
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
